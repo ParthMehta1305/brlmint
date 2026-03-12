@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <title>IPOs by Axis Capital | BRLM Performance Tracker | IPO360</title>
+    <meta content="Axis Capital, Book running lead manager, Axis Capital performance, IPO, BRLM IPO, IPO360" name="keywords" />
+    <meta content="Get a complete list and track the performance of IPOs managed by Axis Capital. Check listing gains and subscription figures of all past IPOs." name="description" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: '#0f172a',
+                        brand: { DEFAULT: '#0d6efd', 50: '#f0fdf4', 100: '#cfe2ff', 600: '#0a58ca' },
+                        success: '#16a34a',
+                        danger: '#dc2626',
+                        slate: { 850: '#1e293b' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar for seamless UI */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Mobile Optimized Sticky Column */
+        .sticky-col {
+            position: sticky;
+            left: 0;
+            background-color: white;
+            z-index: 20;
+            border-right: 1px solid #f1f5f9;
+        }
+        .sticky-col::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -6px;
+            bottom: 0;
+            width: 6px;
+            background: linear-gradient(to right, rgba(0,0,0,0.05), transparent);
+            pointer-events: none;
+        }
+        tr:hover .sticky-col { background-color: #f8fafc !important; }
+        
+        body { background-color: #F8FAFC; padding-bottom: 70px; }
+        @media (min-width: 768px) { body { padding-bottom: 0; } }
+        
+        .sort-icon { transition: transform 0.2s ease, color 0.2s ease; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-brand-100 selection:text-brand-600">
+
+    <a href="https://chat.whatsapp.com/KYewBHJ8J2mDHb16jhfa6l" target="_blank" class="block bg-success hover:bg-green-700 transition-colors py-2 text-center px-4 overflow-hidden relative z-50">
+        <div class="text-xs font-bold text-white flex items-center justify-center gap-2">
+            <i class="fab fa-whatsapp text-sm"></i>
+            <span class="hidden md:inline">Join our Whatsapp community for Daily updates on IPOs & Pre-IPOs</span>
+            <span class="md:hidden">Join Whatsapp for Daily IPO Updates</span>
+        </div>
+    </a>
+
+    <nav class="sticky top-0 z-40 glass-effect border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-14 md:h-16">
+                <div class="flex items-center gap-6">
+                    <a href="https://www.ipo360.in" class="flex-shrink-0">
+                        <img class="h-6 md:h-8 w-auto" src="https://www.ipo360.in/assets/user/img/logo.png" alt="IPO360" onerror="this.src='https://via.placeholder.com/120x40?text=IPO360'">
+                    </a>
+                    <div class="hidden lg:flex items-center space-x-1">
+                        <a href="#" class="px-3 py-2 text-[15px] font-medium text-slate-600 hover:text-brand hover:bg-brand-50 rounded-md transition-colors">Home</a>
+                        <a href="#" class="px-3 py-2 text-[15px] font-medium text-slate-600 hover:text-brand hover:bg-brand-50 rounded-md transition-colors">Dashboard</a>
+                        <a href="#" class="px-3 py-2 text-[15px] font-medium text-slate-600 hover:text-brand hover:bg-brand-50 rounded-md transition-colors">Pre-IPO</a>
+                        <a href="#" class="px-3 py-2 text-[15px] font-bold text-brand bg-brand-50 rounded-md transition-colors">BRLM Tracker</a>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-4 w-full max-w-sm justify-end">
+                    <div class="relative w-full max-w-xs">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fas fa-search text-slate-400 text-sm"></i>
+                        </div>
+                        <input type="text" id="desktopSearch" placeholder="Search Companies..." class="block w-full pl-9 pr-3 py-2 border border-slate-200 rounded-full text-sm bg-slate-50 focus:outline-none focus:ring-2 focus:ring-brand focus:border-transparent transition-all shadow-sm" onkeyup="filterTableBySearch(this.value)">
+                    </div>
+                    <a href="#" class="px-5 py-2 text-sm font-bold bg-white border border-slate-200 text-slate-700 rounded-full hover:bg-slate-50 transition shadow-sm whitespace-nowrap">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-3 md:py-6 min-h-screen space-y-5 md:space-y-6">
+        
+        <nav class="hidden md:flex text-xs font-medium text-slate-400 mb-1">
+            <a href="#" class="hover:text-brand transition">Home</a>
+            <span class="mx-2">/</span>
+            <a href="#" class="hover:text-brand transition">BRLM Tracker</a>
+            <span class="mx-2">/</span>
+            <span class="text-slate-600">Axis Capital</span>
+        </nav>
+
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 md:p-6 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-brand-50 rounded-full mix-blend-multiply filter blur-3xl opacity-50 transform translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+
+            <div class="flex flex-col relative z-10">
+                <div class="flex items-center gap-3 md:gap-5 mb-3">
+                    <div class="flex-shrink-0 bg-white border border-slate-200 rounded-lg md:rounded-xl p-1 md:p-1.5 shadow-sm w-14 h-14 md:w-20 md:h-20 flex items-center justify-center">
+                        <img src="https://www.ipo360.in/files/brlms/MUg7eXdZmMcN1DZIjEN07rYgdCizZNUg20Wj1FFE.jpg" alt="Axis Capital" class="max-w-full max-h-full object-contain rounded-md">
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <h1 class="text-xl md:text-3xl font-black text-primary leading-none mb-1 md:mb-2">Axis Capital</h1>
+                        <a href="https://www.axiscapital.com" target="_blank" class="inline-flex items-center gap-1.5 text-[10px] md:text-xs font-bold text-brand bg-brand-50 px-2 py-1 rounded w-fit hover:bg-brand-100 transition">
+                            Visit Website <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <p class="text-[11px] md:text-sm text-slate-600 leading-relaxed max-w-4xl mb-4 md:mb-5">
+                    Axis Capital is one of India's leading investment banks, providing comprehensive financial advisory and capital raising services. With a robust track record in executing complex transactions, Axis Capital has successfully managed numerous high-profile Initial Public Offerings (IPOs) across diverse sectors, consistently delivering value to both businesses and retail investors.
+                </p>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4">
+                    <div class="bg-slate-50 border border-slate-100 rounded-lg p-2.5 md:p-4 flex flex-col justify-center">
+                        <div class="flex items-center gap-1.5 text-slate-400 mb-1">
+                            <i class="fas fa-briefcase text-[9px] md:text-[10px]"></i>
+                            <span class="text-[9px] md:text-[10px] font-bold uppercase tracking-wider">Total IPOs</span>
+                        </div>
+                        <span class="text-lg md:text-2xl font-black text-primary">28</span>
+                    </div>
+                    
+                    <div class="bg-slate-50 border border-slate-100 rounded-lg p-2.5 md:p-4 flex flex-col justify-center">
+                        <div class="flex items-center gap-1.5 text-slate-400 mb-1">
+                            <i class="fas fa-layer-group text-[9px] md:text-[10px]"></i>
+                            <span class="text-[9px] md:text-[10px] font-bold uppercase tracking-wider">Main / SME</span>
+                        </div>
+                        <span class="text-lg md:text-2xl font-black text-primary">28 <span class="text-xs md:text-sm text-slate-400 font-semibold">/ 0</span></span>
+                    </div>
+
+                    <div class="bg-blue-50/50 border border-blue-100 rounded-lg p-2.5 md:p-4 flex flex-col justify-center">
+                        <div class="flex items-center gap-1.5 text-brand mb-1">
+                            <i class="fas fa-rupee-sign text-[9px] md:text-[10px]"></i>
+                            <span class="text-[9px] md:text-[10px] font-bold uppercase tracking-wider">Funds Raised</span>
+                        </div>
+                        <span class="text-lg md:text-2xl font-black text-brand">₹ 1.25L <span class="text-xs md:text-sm">Cr</span></span>
+                    </div>
+
+                    <div class="bg-green-50/50 border border-green-100 rounded-lg p-2.5 md:p-4 flex flex-col justify-center">
+                        <div class="flex items-center gap-1.5 text-green-600 mb-1">
+                            <i class="fas fa-arrow-trend-up text-[9px] md:text-[10px]"></i>
+                            <span class="text-[9px] md:text-[10px] font-bold uppercase tracking-wider">Avg. Gain</span>
+                        </div>
+                        <span class="text-lg md:text-2xl font-black text-green-600">+ 18.4%</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 px-2 md:px-0">
+            <div>
+                <h2 class="text-base md:text-xl font-bold text-primary">Managed IPOs</h2>
+            </div>
+            
+            <div class="flex flex-row items-center gap-2 w-full md:w-auto">
+                <div class="relative w-full md:w-64">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <i class="fas fa-search text-slate-400 text-[11px] md:text-xs"></i>
+                    </div>
+                    <input type="text" id="mobileSearch" placeholder="Search Company..." class="block w-full pl-8 pr-3 py-2 md:py-2 border border-slate-200 rounded-lg text-[11px] md:text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-brand shadow-sm" onkeyup="filterTableBySearch(this.value)">
+                </div>
+                
+                <div class="relative flex-shrink-0">
+                    <select id="yearFilter" class="appearance-none bg-white border border-slate-200 text-brand text-[11px] md:text-sm font-bold py-2 pl-3 pr-8 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-brand cursor-pointer">
+                        <option value="all">All Years</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
+                        <i class="fas fa-chevron-down text-[10px]"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white md:rounded-2xl shadow-sm border-y md:border border-slate-200 overflow-hidden">
+            <div class="overflow-x-auto no-scrollbar">
+                <table class="w-full text-left border-collapse whitespace-nowrap min-w-[320px] md:min-w-[700px] md:table-fixed" id="ipoTable">
+                    <thead class="bg-slate-50 border-b border-slate-200">
+                        <tr>
+                            <th onclick="sortBy('name')" class="sticky-col bg-slate-50 border-r border-slate-200 z-30 cursor-pointer group px-2 md:px-4 py-2.5 md:py-4 text-[9px] md:text-sm font-bold uppercase tracking-wider text-slate-500 md:w-[32%] hover:text-slate-800 transition">
+                                <div class="flex items-center justify-between">
+                                    <span>Company Name</span>
+                                    <i class="fas fa-sort text-slate-400 ml-1 sort-icon" id="icon-name"></i>
+                                </div>
+                            </th>
+                            <th onclick="sortBy('gain')" class="cursor-pointer group px-1 md:px-4 py-2.5 md:py-4 text-[9px] md:text-sm font-bold uppercase tracking-wider text-center text-slate-500 border-r border-slate-200 align-middle hover:text-slate-800 transition md:w-[17%]">
+                                <div class="flex items-center justify-center gap-1">
+                                    <span>List Gain</span>
+                                    <i class="fas fa-sort text-slate-400 ml-1 sort-icon" id="icon-gain"></i>
+                                </div>
+                            </th>
+                            <th onclick="sortBy('date')" class="cursor-pointer group px-1 md:px-4 py-2.5 md:py-4 text-[9px] md:text-sm font-bold uppercase tracking-wider text-center text-slate-500 border-r border-slate-200 align-middle hover:text-slate-800 transition md:w-[17%]">
+                                <div class="flex items-center justify-center gap-1">
+                                    <span>List Date</span>
+                                    <i class="fas fa-sort text-slate-400 ml-1 sort-icon" id="icon-date"></i>
+                                </div>
+                            </th>
+                            <th onclick="sortBy('size')" class="cursor-pointer group px-1 md:px-4 py-2.5 md:py-4 text-[9px] md:text-sm font-bold uppercase tracking-wider text-right text-slate-500 border-r border-slate-200 align-middle hover:text-slate-800 transition md:w-[17%]">
+                                <div class="flex items-center justify-end gap-1">
+                                    <span>Issue Size</span>
+                                    <i class="fas fa-sort text-slate-400 ml-1 sort-icon" id="icon-size"></i>
+                                </div>
+                            </th>
+                            <th onclick="sortBy('sub')" class="cursor-pointer group px-1.5 md:px-4 py-2.5 md:py-4 text-[9px] md:text-sm font-bold uppercase tracking-wider text-center text-slate-500 align-middle hover:text-slate-800 transition md:w-[17%]">
+                                <div class="flex items-center justify-center gap-1">
+                                    <span>Sub</span>
+                                    <i class="fas fa-sort text-slate-400 ml-1 sort-icon" id="icon-sub"></i>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm md:text-[15px] text-slate-700 divide-y divide-slate-100" id="ipoTableBody">
+                        </tbody>
+                </table>
+            </div>
+            
+            <div id="emptyState" class="hidden p-8 text-center bg-white">
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-slate-50 border border-slate-100 text-slate-400 mb-3">
+                    <i class="fas fa-search text-xl"></i>
+                </div>
+                <h3 class="text-sm font-bold text-slate-800">No IPOs found</h3>
+                <p class="text-[11px] text-slate-500 mt-1">Try adjusting your search or year filter.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-primary text-slate-400 py-10 border-t border-slate-800 hidden md:block">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h4 class="text-white text-xl font-black mb-4">IPO360</h4>
+                    <p class="text-sm leading-relaxed mb-4">One-stop destination for all your IPO needs. Get reliable, accurate, and timely information for all the IPOs in India.</p>
+                    <div class="flex gap-2">
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand hover:text-white transition text-lg"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand hover:text-white transition text-lg"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-red-600 hover:text-white transition text-lg"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand hover:text-white transition text-lg"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div></div> 
+                <div>
+                    <h5 class="text-white text-sm font-bold mb-4 uppercase tracking-wider">Quick Links</h5>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-brand transition">IPO Dashboard</a></li>
+                        <li><a href="#" class="hover:text-brand transition">Education</a></li>
+                        <li><a href="#" class="hover:text-brand transition">Allocate Funds</a></li>
+                        <li><a href="#" class="hover:text-brand transition">Disclaimer & Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 border-t border-slate-800 flex flex-col md:flex-row justify-between items-center text-xs">
+                <p>&copy; 2026 ipo360.in, All Rights Reserved.</p>
+                <p>Designed for Performance.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="md:hidden fixed bottom-0 w-full bg-white border-t border-slate-200 z-50 pb-safe shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+        <div class="flex justify-around items-center h-16">
+            <a href="#" class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-brand transition">
+                <i class="fas fa-home text-xl mb-1"></i>
+                <span class="text-[10px] font-medium uppercase tracking-wide">Home</span>
+            </a>
+            <a href="#" class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-brand transition">
+                <i class="fas fa-chart-line text-xl mb-1"></i>
+                <span class="text-[10px] font-medium uppercase tracking-wide">IPO</span>
+            </a>
+            <a href="#" class="flex flex-col items-center justify-center w-full h-full text-brand relative">
+                <div class="absolute top-1.5 right-1/4 w-2 h-2 bg-brand rounded-full"></div>
+                <i class="fas fa-building text-xl mb-1"></i>
+                <span class="text-[10px] font-bold uppercase tracking-wide">BRLM</span>
+            </a>
+            <a href="#" class="flex flex-col items-center justify-center w-full h-full text-slate-400 hover:text-brand transition">
+                <i class="fas fa-tools text-xl mb-1"></i>
+                <span class="text-[10px] font-medium uppercase tracking-wide">Tools</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const ipoData = [
+            { name: "Sedemac Mechatronics", type: "MB", link: "#", gain: "- (-%)", date: "11 Mar", size: "₹ 1,087.45 Crs", sub: "2.68x", year: "2026", dateCode: 1773167400 },
+            { name: "Clean Max Enviro", type: "MB", link: "#", gain: "960 (-8.83%)", date: "02 Mar", size: "₹ 3,100.00 Crs", sub: "0.94x", year: "2026", dateCode: 1772389800 },
+            { name: "Fractal Analytics", type: "MB", link: "#", gain: "876 (-2.67%)", date: "16 Feb", size: "₹ 2,833.90 Crs", sub: "2.66x", year: "2026", dateCode: 1771180200 },
+            { name: "Aye Finance", type: "MB", link: "#", gain: "129 (0.00%)", date: "16 Feb", size: "₹ 1,010.00 Crs", sub: "0.97x", year: "2026", dateCode: 1771180200 },
+            { name: "ICICI Prudential AMC", type: "MB", link: "#", gain: "2600 (20.09%)", date: "19 Dec", size: "₹ 10,602.65 Crs", sub: "39.17x", year: "2025", dateCode: 1766082600 },
+            { name: "Wakefit Innovations", type: "MB", link: "#", gain: "194.10 (-0.46%)", date: "15 Dec", size: "₹ 1,288.90 Crs", sub: "2.52x", year: "2025", dateCode: 1765737000 },
+            { name: "Meesho", type: "MB", link: "#", gain: "162.50 (46.40%)", date: "10 Dec", size: "₹ 5,421.20 Crs", sub: "79.03x", year: "2025", dateCode: 1765305000 },
+            { name: "Tenneco Clean Air", type: "MB", link: "#", gain: "505 (27.20%)", date: "19 Nov", size: "₹ 3,600.00 Crs", sub: "58.83x", year: "2025", dateCode: 1763490600 },
+            { name: "Physicswallah", type: "MB", link: "#", gain: "143.10 (31.28%)", date: "18 Nov", size: "₹ 3,480.00 Crs", sub: "1.81x", year: "2025", dateCode: 1763404200 },
+            { name: "Pine Labs", type: "MB", link: "#", gain: "242 (9.50%)", date: "14 Nov", size: "₹ 3,899.91 Crs", sub: "2.46x", year: "2025", dateCode: 1763058600 },
+            { name: "Groww", type: "MB", link: "#", gain: "112 (12.00%)", date: "12 Nov", size: "₹ 6,632.30 Crs", sub: "17.60x", year: "2025", dateCode: 1762885800 },
+            { name: "Lenskart", type: "MB", link: "#", gain: "395 (-1.74%)", date: "10 Nov", size: "₹ 7,278.02 Crs", sub: "28.26x", year: "2025", dateCode: 1762713000 },
+            { name: "Canara Robeco AMC", type: "MB", link: "#", gain: "280.25 (5.36%)", date: "16 Oct", size: "₹ 1,326.13 Crs", sub: "9.74x", year: "2025", dateCode: 1760553000 },
+            { name: "Rubicon Research", type: "MB", link: "#", gain: "620 (27.84%)", date: "16 Oct", size: "₹ 1,377.50 Crs", sub: "103.90x", year: "2025", dateCode: 1760553000 },
+            { name: "LG Electronics", type: "MB", link: "#", gain: "1710.10 (50.01%)", date: "14 Oct", size: "₹ 11,604.73 Crs", sub: "54.02x", year: "2025", dateCode: 1760380200 },
+            { name: "Tata Capital", type: "MB", link: "#", gain: "330 (1.23%)", date: "13 Oct", size: "₹ 15,511.87 Crs", sub: "1.95x", year: "2025", dateCode: 1760293800 },
+            { name: "Atlanta Electricals", type: "MB", link: "#", gain: "857 (13.66%)", date: "29 Sep", size: "₹ 687.34 Crs", sub: "70.63x", year: "2025", dateCode: 1759084200 },
+            { name: "Waaree Energies", type: "MB", link: "#", gain: "2798 (86.16%)", date: "28 Oct", size: "₹ 4,321.44 Crs", sub: "-", year: "2024", dateCode: 1730053800 },
+            { name: "Bajaj Housing", type: "MB", link: "#", gain: "150 (114.29%)", date: "16 Sep", size: "₹ 6,560.00 Crs", sub: "63.61x", year: "2024", dateCode: 1726425000 },
+            { name: "Inox India", type: "MB", link: "#", gain: "949.65 (43.89%)", date: "21 Dec", size: "₹ 1,459.32 Crs", sub: "61.28x", year: "2023", dateCode: 1703097000 }
+        ];
+
+        // Shared Colors for Logos
+        const colors = [
+            'bg-blue-100 text-blue-700', 'bg-purple-100 text-purple-700', 'bg-pink-100 text-pink-700',
+            'bg-orange-100 text-orange-700', 'bg-teal-100 text-teal-700', 'bg-indigo-100 text-indigo-700'
+        ];
+
+        const tbody = document.getElementById('ipoTableBody');
+        const emptyState = document.getElementById('emptyState');
+        let currentYear = 'all';
+        let searchQuery = '';
+        let sortCol = 'date';
+        let sortAsc = false;
+
+        function extractGainPct(val) {
+            if (val === '- (-%)' || !val) return -99999; 
+            const match = val.match(/\(([-0-9.]+)%\)/);
+            return match ? parseFloat(match[1]) : 0;
+        }
+        
+        function extractSize(val) {
+            if (!val) return 0;
+            return parseFloat(val.replace(/[^0-9.-]+/g, ""));
+        }
+
+        // Format to remove decimals
+        function formatSize(val) {
+            const num = extractSize(val);
+            if (!num) return val;
+            return `₹ ${Math.round(num).toLocaleString('en-IN')} Crs`;
+        }
+
+        function extractSub(val) {
+            if (val === '-' || !val) return 0;
+            return parseFloat(val.replace(/x/g, ""));
+        }
+
+        function sortBy(col) {
+            if (sortCol === col) {
+                sortAsc = !sortAsc;
+            } else {
+                sortCol = col;
+                sortAsc = (col === 'name') ? true : false;
+            }
+            renderTable();
+        }
+
+        function updateSortIcons() {
+            const allIcons = document.querySelectorAll('.sort-icon');
+            allIcons.forEach(icon => {
+                icon.className = 'fas fa-sort text-slate-400 ml-1 sort-icon';
+            });
+            const activeIcon = document.getElementById(`icon-${sortCol}`);
+            if (activeIcon) {
+                activeIcon.className = sortAsc ? 'fas fa-sort-up text-slate-700 ml-1 sort-icon' : 'fas fa-sort-down text-slate-700 ml-1 sort-icon';
+            }
+        }
+
+        function renderTable() {
+            tbody.innerHTML = '';
+            
+            // 1. Filter
+            let filteredData = ipoData.filter(item => {
+                const matchYear = (currentYear === 'all') || item.year === currentYear;
+                const matchSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchYear && matchSearch;
+            });
+
+            // 2. Sort
+            filteredData.sort((a, b) => {
+                let valA, valB;
+                
+                if (sortCol === 'name') {
+                    valA = a.name.toLowerCase();
+                    valB = b.name.toLowerCase();
+                } else if (sortCol === 'date') {
+                    valA = a.dateCode;
+                    valB = b.dateCode;
+                } else if (sortCol === 'size') {
+                    valA = extractSize(a.size);
+                    valB = extractSize(b.size);
+                } else if (sortCol === 'sub') {
+                    valA = extractSub(a.sub);
+                    valB = extractSub(b.sub);
+                } else if (sortCol === 'gain') {
+                    valA = extractGainPct(a.gain);
+                    valB = extractGainPct(b.gain);
+                }
+
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            // 3. Render
+            updateSortIcons();
+
+            if (filteredData.length === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                
+                filteredData.forEach((row, index) => {
+                    const pct = extractGainPct(row.gain);
+                    
+                    // Plain text color logic for gain
+                    let gainColor = 'text-slate-600';
+                    if (pct > 0) gainColor = 'text-green-600';
+                    else if (pct < 0) gainColor = 'text-red-600';
+
+                    // Avatar Color & Initials
+                    let logoColor = colors[index % colors.length];
+                    let initials = row.name.substring(0,2).toUpperCase();
+
+                    // Orange Subscription Badge
+                    const subHtml = row.sub !== '-' 
+                        ? `<span class="text-[9px] md:text-xs font-bold text-orange-600 bg-orange-50 px-1.5 md:px-2 py-0.5 rounded border border-orange-100">${row.sub}</span>` 
+                        : `<span class="text-slate-300 font-medium">-</span>`;
+
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-50 transition-colors group bg-white";
+                    
+                    tr.innerHTML = `
+                        <td class="sticky-col bg-white group-hover:bg-slate-50 transition-colors px-1.5 md:px-4 py-2.5 md:py-4 border-r border-slate-100 z-10 md:w-[32%]">
+                            <div class="flex items-center gap-1.5 md:gap-3">
+                                <div class="w-6 h-6 md:w-9 md:h-9 rounded-md md:rounded-lg ${logoColor} flex items-center justify-center text-[9px] md:text-xs font-bold border border-white shadow-sm flex-shrink-0">
+                                    ${initials}
+                                </div>
+                                <div class="min-w-0">
+                                    <a href="${row.link}" class="text-[10px] md:text-[15px] font-bold text-slate-800 group-hover:text-brand transition block truncate max-w-[70px] sm:max-w-[140px] md:max-w-none leading-tight" title="${row.name}">
+                                        ${row.name}
+                                    </a>
+                                    <div class="text-[8px] md:text-[10px] text-slate-500 uppercase tracking-wide mt-0.5 font-semibold">
+                                        ${row.type === 'MB' ? 'Mainboard' : 'SME'}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-1 md:px-4 py-2.5 md:py-4 text-center align-middle border-r border-slate-50 md:w-[17%]">
+                            <div class="text-[10px] md:text-[15px] font-bold ${gainColor} whitespace-nowrap">${row.gain === '- (-%)' ? '-' : row.gain}</div>
+                        </td>
+                        <td class="px-1 md:px-4 py-2.5 md:py-4 text-center align-middle border-r border-slate-50 md:w-[17%]">
+                            <span class="text-[10px] md:text-[14px] font-medium text-slate-600 whitespace-nowrap">${row.date} ${row.year}</span>
+                        </td>
+                        <td class="px-1 md:px-4 py-2.5 md:py-4 text-right align-middle bg-slate-50/50 border-r border-slate-50 md:w-[17%]">
+                            <span class="text-[10px] md:text-[15px] font-bold text-brand whitespace-nowrap">${formatSize(row.size)}</span>
+                        </td>
+                        <td class="px-1.5 md:px-4 py-2.5 md:py-4 text-center align-middle bg-slate-50/50 md:w-[17%]">
+                            ${subHtml}
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            }
+        }
+
+        // Event Listeners
+        function filterTableBySearch(val) {
+            searchQuery = val;
+            renderTable();
+        }
+        
+        document.getElementById('desktopSearch')?.addEventListener('keyup', function(e) {
+            filterTableBySearch(e.target.value);
+            if(document.getElementById('mobileSearch')) document.getElementById('mobileSearch').value = e.target.value;
+        });
+
+        document.getElementById('yearFilter').addEventListener('change', function() {
+            currentYear = this.value;
+            renderTable();
+        });
+
+        // Initialize Table
+        renderTable();
+
+    </script>
+</body>
+</html>
